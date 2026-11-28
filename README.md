@@ -11,9 +11,12 @@
 [![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://mongodb.com)
 [![Mongoose](https://img.shields.io/badge/Mongoose-9.x-880000?style=for-the-badge&logo=mongoose&logoColor=white)](https://mongoosejs.com)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.x-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
+[![Deployed on Render](https://img.shields.io/badge/Deployed%20on-Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)](https://render.com)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
 **EmploySync** is a full-stack Employee Management System that empowers HR teams and employees with a unified platform for managing employee records, tracking daily attendance with check-in/check-out, processing leave applications, generating payslips, and viewing organisation-wide analytics — all behind a role-based access system that separates admin and employee capabilities.
+
+[Live Demo](https://employsync.onrender.com) · [Report a Bug](https://github.com/Vans30m/EmploySync/issues)
 
 </div>
 
@@ -42,7 +45,7 @@
 
 **Target Audience:** HR managers, company administrators, and employees across organisations of any size.
 
-**Architecture Paradigm:** Monorepo (`fullstack-ems/`) with a clear client–server separation:
+**Architecture Paradigm:** Monorepo (`employsync-web/`) with a clear client–server separation:
 - `client/` → React SPA (Vite + Tailwind CSS v4)
 - `server/` → Express REST API (Node.js + Mongoose ODM)
 
@@ -134,7 +137,7 @@
 ```
 EmploySync/
 +-- README.md
-+-- fullstack-ems/
++-- employsync-web/
     +-- .gitignore
     |
     +-- client/                          # React + Vite SPA
@@ -438,7 +441,7 @@ EmploySync uses **email/password authentication** with role-based JWT access tok
 
 ## Environment Configuration
 
-### Backend `fullstack-ems/server/.env`
+### Backend `employsync-web/server/.env`
 
 | Variable | Required | Description | Example |
 |---|---|---|---|
@@ -447,11 +450,15 @@ EmploySync uses **email/password authentication** with role-based JWT access tok
 | `ADMIN_EMAIL` | Required | Default admin account email used by seeder | `admin@employsync.com` |
 | `PORT` | Optional | HTTP server port (default: `4000`) | `4000` |
 
-### Frontend `fullstack-ems/client/.env`
+### Frontend `employsync-web/client/.env`
 
 | Variable | Required | Description | Example |
 |---|---|---|---|
 | `VITE_BASE_URL` | Required | Backend base URL — no trailing slash | `http://localhost:4000` |
+| `VITE_EMAILJS_SERVICE_ID` | Optional | EmailJS service ID for transactional emails | `service_xxxxxxx` |
+| `VITE_EMAILJS_PUBLIC_KEY` | Optional | EmailJS public key | `xxxxxxxxxxxxxxx` |
+| `VITE_EMAILJS_WELCOME_TEMPLATE_ID` | Optional | EmailJS template ID for new employee welcome emails | `template_xxxxxxx` |
+| `VITE_EMAILJS_NOTIFICATION_TEMPLATE_ID` | Optional | EmailJS template ID for leave & payslip notifications | `template_xxxxxxx` |
 
 ---
 
@@ -467,7 +474,7 @@ EmploySync uses **email/password authentication** with role-based JWT access tok
 
 ```bash
 git clone https://github.com/Vans30m/EmploySync.git
-cd EmploySync/fullstack-ems
+cd EmploySync/employsync-web
 ```
 
 ### Step 2 — Backend Setup
