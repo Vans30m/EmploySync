@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { CalendarCheck, CalendarOff, Receipt } from 'lucide-react';
+import { CalendarCheck, CalendarOff, Receipt, Printer } from 'lucide-react';
 
 export default function EmployeeDashboard({ data }) {
   const emp = data?.employee || {};
@@ -69,6 +69,39 @@ export default function EmployeeDashboard({ data }) {
           </div>
         ))}
       </div>
+
+      {data?.latestPayslip && (
+        <div className="card flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
+              Latest Payslip
+            </p>
+            <h2 className="mt-1 font-['Outfit'] text-lg font-bold text-slate-900">
+              Pay Period: {data.latestPayslip.month}/{data.latestPayslip.year}
+            </h2>
+            <p className="mt-1 text-sm text-slate-500">
+              Basic: ${Number(data.latestPayslip.basicSalary).toLocaleString()} • Allowances: $
+              {Number(data.latestPayslip.allowances).toLocaleString()} • Deductions: $
+              {Number(data.latestPayslip.deductions).toLocaleString()}
+            </p>
+          </div>
+          <div className="flex items-center gap-4">
+            <div className="text-right">
+              <p className="text-xs text-slate-500">Net Salary</p>
+              <p className="font-['Outfit'] text-2xl font-bold text-slate-900">
+                {formattedPayslip}
+              </p>
+            </div>
+            <Link
+              to={`/print/payslips/${data.latestPayslip._id}`}
+              className="btn-primary"
+            >
+              <Printer className="h-4 w-4" />
+              View / Print
+            </Link>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
