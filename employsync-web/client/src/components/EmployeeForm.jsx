@@ -9,14 +9,16 @@ export default function EmployeeForm({ initialData, onSuccess, onCancel }) {
     firstName: initialData?.firstName || nameParts[0] || '',
     lastName: initialData?.lastName || nameParts.slice(1).join(' ') || '',
     phone: initialData?.phone || '',
-    joinDate: initialData?.joinDate || new Date().toISOString().split('T')[0],
+    joinDate: initialData?.joinDate
+      ? String(initialData.joinDate).split('T')[0]
+      : new Date().toISOString().split('T')[0],
     bio: initialData?.bio || '',
     department: initialData?.department || departments[0],
     position: initialData?.position || initialData?.role || '',
     basicSalary: initialData?.basicSalary ?? initialData?.salary ?? '',
     allowances: initialData?.allowances ?? 0,
     deductions: initialData?.deductions ?? 0,
-    employmentStatus: initialData?.employmentStatus || initialData?.status || 'Active',
+    employmentStatus: initialData?.employmentStatus || initialData?.status || 'active',
     email: initialData?.email || '',
     password: '',
     systemRole: initialData?.systemRole || 'employee',
@@ -34,7 +36,7 @@ export default function EmployeeForm({ initialData, onSuccess, onCancel }) {
       ...form,
       id: initialData?.id || `EMP-${Math.floor(1000 + Math.random() * 9000)}`,
       name: `${form.firstName} ${form.lastName}`.trim(),
-      role: form.position,
+      role: form.systemRole || 'employee',
       basicSalary: Number(form.basicSalary) || 0,
       allowances: Number(form.allowances) || 0,
       deductions: Number(form.deductions) || 0,
@@ -167,9 +169,8 @@ export default function EmployeeForm({ initialData, onSuccess, onCancel }) {
                 onChange={handleChange}
                 className={inputClass}
               >
-                <option value="Active">Active</option>
-                <option value="On Leave">On Leave</option>
-                <option value="Terminated">Terminated</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
               </select>
             </div>
           )}

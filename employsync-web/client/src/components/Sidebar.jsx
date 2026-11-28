@@ -66,7 +66,7 @@ export default function Sidebar() {
           <img
             src="/logo.png"
             alt="EmploySync Logo"
-            className="h-9 w-9 rounded-lg object-cover shadow-sm"
+            className="h-11 w-11 object-contain"
           />
           <span className="font-['Outfit'] text-lg font-bold tracking-tight text-slate-900">
             EmploySync

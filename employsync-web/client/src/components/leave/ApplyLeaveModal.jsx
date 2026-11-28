@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { addDays, format } from 'date-fns';
 import { X } from 'lucide-react';
 
@@ -25,7 +26,7 @@ export default function ApplyLeaveModal({ isOpen, onClose, onSubmit }) {
     onClose?.();
   };
 
-  return (
+  return createPortal(
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4"
       onClick={onClose}
@@ -103,7 +104,8 @@ export default function ApplyLeaveModal({ isOpen, onClose, onSubmit }) {
           </div>
         </form>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 

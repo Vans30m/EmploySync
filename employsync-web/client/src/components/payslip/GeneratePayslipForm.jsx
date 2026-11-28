@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Plus, X } from 'lucide-react';
 import api from '../../api/axios';
 
@@ -56,11 +57,12 @@ export default function GeneratePayslipForm({ onGenerate }) {
         Generate Payslip
       </button>
 
-      {isOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4"
-          onClick={() => setIsOpen(false)}
-        >
+      {isOpen &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4"
+            onClick={() => setIsOpen(false)}
+          >
           <div className="card w-full max-w-md" onClick={(e) => e.stopPropagation()}>
             <div className="mb-4 flex items-center justify-between">
               <h2 className="font-['Outfit'] text-lg font-bold text-slate-900">Generate Payslip</h2>
@@ -156,7 +158,8 @@ export default function GeneratePayslipForm({ onGenerate }) {
               </div>
             </form>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );

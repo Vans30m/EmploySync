@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Plus, Search, X } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { departments } from '../assets/assets';
@@ -136,57 +137,61 @@ export default function Employees() {
         ))}
       </div>
 
-      {showCreateModal && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4"
-          onClick={() => setShowCreateModal(false)}
-        >
+      {showCreateModal &&
+        createPortal(
           <div
-            className="card max-h-[90vh] w-full max-w-2xl overflow-y-auto"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-900/50 p-4 sm:items-center"
+            onClick={() => setShowCreateModal(false)}
           >
-            <div className="mb-4 flex items-center justify-between">
-              <h2 className="font-['Outfit'] text-lg font-bold text-slate-900">Add Employee</h2>
-              <button
-                type="button"
-                onClick={() => setShowCreateModal(false)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
-              >
-                <X className="h-5 w-5" />
-              </button>
+            <div
+              className="card my-auto max-h-[90vh] w-full max-w-2xl overflow-y-auto"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="mb-4 flex items-center justify-between">
+                <h2 className="font-['Outfit'] text-lg font-bold text-slate-900">Add Employee</h2>
+                <button
+                  type="button"
+                  onClick={() => setShowCreateModal(false)}
+                  className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+              <EmployeeForm onSuccess={handleCreate} onCancel={() => setShowCreateModal(false)} />
             </div>
-            <EmployeeForm onSuccess={handleCreate} onCancel={() => setShowCreateModal(false)} />
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
 
-      {editingEmployee && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4"
-          onClick={() => setEditingEmployee(null)}
-        >
+      {editingEmployee &&
+        createPortal(
           <div
-            className="card max-h-[90vh] w-full max-w-2xl overflow-y-auto"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-900/50 p-4 sm:items-center"
+            onClick={() => setEditingEmployee(null)}
           >
-            <div className="mb-4 flex items-center justify-between">
-              <h2 className="font-['Outfit'] text-lg font-bold text-slate-900">Edit Employee</h2>
-              <button
-                type="button"
-                onClick={() => setEditingEmployee(null)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
-              >
-                <X className="h-5 w-5" />
-              </button>
+            <div
+              className="card my-auto max-h-[90vh] w-full max-w-2xl overflow-y-auto"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="mb-4 flex items-center justify-between">
+                <h2 className="font-['Outfit'] text-lg font-bold text-slate-900">Edit Employee</h2>
+                <button
+                  type="button"
+                  onClick={() => setEditingEmployee(null)}
+                  className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+              <EmployeeForm
+                initialData={editingEmployee}
+                onSuccess={handleUpdate}
+                onCancel={() => setEditingEmployee(null)}
+              />
             </div>
-            <EmployeeForm
-              initialData={editingEmployee}
-              onSuccess={handleUpdate}
-              onCancel={() => setEditingEmployee(null)}
-            />
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </div>
   );
 }

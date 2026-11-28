@@ -8,7 +8,7 @@ export default function LoginLeftSide() {
         <img
           src="/logo.png"
           alt="EmploySync Logo"
-          className="h-10 w-10 rounded-xl object-cover shadow-lg shadow-indigo-500/30"
+          className="h-12 w-12 object-contain"
         />
         <span className="font-['Outfit'] text-xl font-bold tracking-tight">EmploySync</span>
       </div>
