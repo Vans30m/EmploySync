@@ -116,7 +116,6 @@
 | `bcrypt` | `^6.0.0` | Password hashing |
 | `jsonwebtoken` | `^9.0.3` | JWT issuance & verification |
 | `multer` | `^2.5.0` | Multipart form-data parsing |
-| `nodemailer` | `^10.6.1` | SMTP transactional email |
 | `cors` | `^2.8.6` | Cross-Origin Resource Sharing |
 | `dotenv` | `^18.0.10` | Environment variable loading |
 | `nodemon` | `^3.1.14` | Hot-reload dev runner |
@@ -446,9 +445,6 @@ EmploySync uses **email/password authentication** with role-based JWT access tok
 | `MONGODB_URI` | Required | MongoDB Atlas connection string | `mongodb+srv://user:pass@cluster.mongodb.net/employsync` |
 | `JWT_SECRET` | Required | Secret for JWT signing & verification | Any 32+ character random string |
 | `ADMIN_EMAIL` | Required | Default admin account email used by seeder | `admin@employsync.com` |
-| `SMTP_USER` | Optional | SMTP username / email address (for email features) | `user@gmail.com` |
-| `SMTP_PASS` | Optional | SMTP password or Gmail app password | `xxxx xxxx xxxx xxxx` |
-| `SENDER_EMAIL` | Optional | From-address for outgoing emails | `noreply@employsync.com` |
 | `PORT` | Optional | HTTP server port (default: `4000`) | `4000` |
 
 ### Frontend `fullstack-ems/client/.env`

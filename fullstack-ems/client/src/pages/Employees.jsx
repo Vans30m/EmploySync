@@ -6,6 +6,7 @@ import api from '../api/axios';
 import Loading from '../components/Loading';
 import EmployeeCard from '../components/EmployeeCard';
 import EmployeeForm from '../components/EmployeeForm';
+import { sendWelcomeEmail } from '../utils/email';
 
 export default function Employees() {
   const [employees, setEmployees] = useState([]);
@@ -48,6 +49,14 @@ export default function Employees() {
       setEmployees((prev) => [data, ...prev]);
       setShowCreateModal(false);
       toast.success('Employee added');
+      sendWelcomeEmail({
+        toEmail: payload.email,
+        employeeName: `${payload.firstName} ${payload.lastName}`.trim(),
+        email: payload.email,
+        password: payload.password,
+        position: payload.position,
+        department: payload.department,
+      });
     } catch (error) {
       toast.error(error?.response?.data?.message || 'Failed to create employee');
     }

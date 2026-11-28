@@ -65,7 +65,7 @@ export default function LoginLanding() {
         </div>
 
         <footer className="mt-8 text-center text-xs text-slate-400">
-          &copy; {new Date().getFullYear()} QuickEMS. All rights reserved.
+          &copy; {new Date().getFullYear()} EmploySync. All rights reserved.
         </footer>
       </div>
     </div>

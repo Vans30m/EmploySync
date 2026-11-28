@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import Loading from '../components/Loading';
 import PayslipList from '../components/payslip/PayslipList';
 import GeneratePayslipForm from '../components/payslip/GeneratePayslipForm';
+import { sendPayslipEmail } from '../utils/email';
 
 export default function Payslips() {
   const { user } = useAuth();
@@ -39,9 +40,17 @@ export default function Payslips() {
 
   const handleGenerate = async (payload) => {
     try {
-      await api.post('/payslips', payload);
+      const { _employeeEmail, _employeeName, ...apiPayload } = payload;
+      await api.post('/payslips', apiPayload);
       toast.success('Payslip generated');
       fetchPayslips();
+      sendPayslipEmail({
+        toEmail: _employeeEmail,
+        employeeName: _employeeName || 'Employee',
+        month: apiPayload.month,
+        year: apiPayload.year,
+        netSalary: apiPayload.basicSalary + apiPayload.allowances - apiPayload.deductions,
+      });
     } catch (error) {
       toast.error(error?.response?.data?.message || 'Failed to generate payslip');
     }

@@ -6,6 +6,7 @@ import { useAuth } from '../context/AuthContext';
 import Loading from '../components/Loading';
 import LeaveHistory from '../components/leave/LeaveHistory';
 import ApplyLeaveModal from '../components/leave/ApplyLeaveModal';
+import { sendLeaveStatusEmail } from '../utils/email';
 
 export default function Leave() {
   const { user } = useAuth();
@@ -43,11 +44,25 @@ export default function Leave() {
       (l) => l.status?.toLowerCase() === 'approved' && l.type?.toLowerCase().includes(keyword)
     ).length;
 
+  const notifyLeaveStatus = (id, status) => {
+    const leave = leaves.find((l) => l.id === id);
+    if (!leave?.employeeId?.email) return;
+    sendLeaveStatusEmail({
+      toEmail: leave.employeeId.email,
+      employeeName: leave.employeeName || 'Employee',
+      leaveType: leave.type,
+      startDate: String(leave.startDate).split('T')[0],
+      endDate: String(leave.endDate).split('T')[0],
+      status,
+    });
+  };
+
   const handleApprove = async (id) => {
     try {
       await api.patch(`/leave/${id}`, { status: 'approved' });
       setLeaves((prev) => prev.map((l) => (l.id === id ? { ...l, status: 'approved' } : l)));
       toast.success('Leave approved');
+      notifyLeaveStatus(id, 'approved');
     } catch (error) {
       toast.error(error?.response?.data?.message || 'Failed to approve leave');
     }
@@ -58,6 +73,7 @@ export default function Leave() {
       await api.patch(`/leave/${id}`, { status: 'rejected' });
       setLeaves((prev) => prev.map((l) => (l.id === id ? { ...l, status: 'rejected' } : l)));
       toast.success('Leave rejected');
+      notifyLeaveStatus(id, 'rejected');
     } catch (error) {
       toast.error(error?.response?.data?.message || 'Failed to reject leave');
     }

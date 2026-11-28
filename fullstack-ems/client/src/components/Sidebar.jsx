@@ -10,7 +10,6 @@ import {
   LogOut,
   Menu,
   X,
-  Building2,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import api from '../api/axios';
@@ -64,11 +63,13 @@ export default function Sidebar() {
     <div className="flex h-full flex-col bg-white">
       <div className="flex h-16 items-center justify-between border-b border-slate-200 px-6">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 text-white shadow-sm">
-            <Building2 className="h-5 w-5" />
-          </div>
+          <img
+            src="/logo.png"
+            alt="EmploySync Logo"
+            className="h-9 w-9 rounded-lg object-cover shadow-sm"
+          />
           <span className="font-['Outfit'] text-lg font-bold tracking-tight text-slate-900">
-            EmployeeMS
+            EmploySync
           </span>
         </div>
         <button
