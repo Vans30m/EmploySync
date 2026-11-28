@@ -10,18 +10,37 @@ export const getDashboard = async (req, res) => {
       const today = new Date();
       today.setHours(0, 0, 0, 0);
 
-      const [totalEmployees, todayAttendance, pendingLeaves] = await Promise.all([
-        Employee.countDocuments({ isDeleted: false }),
-        Attendance.countDocuments({ date: today }),
-        LeaveApplication.countDocuments({ status: 'pending' }),
-      ]);
+      const [totalEmployees, todayAttendanceRecords, pendingLeaves, departmentBreakdown, pendingLeaveList] =
+        await Promise.all([
+          Employee.countDocuments({ isDeleted: false }),
+          Attendance.find({ date: today }).select('status'),
+          LeaveApplication.countDocuments({ status: 'pending' }),
+          Employee.aggregate([
+            { $match: { isDeleted: false } },
+            { $group: { _id: '$department', count: { $sum: 1 } } },
+            { $sort: { count: -1 } },
+          ]),
+          LeaveApplication.find({ status: 'pending' })
+            .populate('employeeId', 'firstName lastName email department')
+            .sort({ createdAt: -1 })
+            .limit(5),
+        ]);
+
+      const todayAttendanceBreakdown = {
+        present: todayAttendanceRecords.filter((a) => a.status === 'present').length,
+        late: todayAttendanceRecords.filter((a) => a.status === 'late').length,
+        absent: Math.max(0, totalEmployees - todayAttendanceRecords.length),
+      };
 
       return res.json({
         role: 'admin',
         totalEmployees,
         totalDepartments: departments.length,
-        todayAttendance,
+        todayAttendance: todayAttendanceRecords.length,
+        todayAttendanceBreakdown,
         pendingLeaves,
+        departmentBreakdown,
+        pendingLeaveList,
       });
     }
 
