@@ -32,6 +32,7 @@ export default function GeneratePayslipForm({ onGenerate }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const selectedEmp = employees.find((emp) => emp.id === employeeId);
     onGenerate?.({
       employeeId,
       month: Number(month),
@@ -39,6 +40,8 @@ export default function GeneratePayslipForm({ onGenerate }) {
       basicSalary: Number(basicSalary) || 0,
       allowances: Number(allowances) || 0,
       deductions: Number(deductions) || 0,
+      _employeeEmail: selectedEmp?.email,
+      _employeeName: selectedEmp ? `${selectedEmp.firstName} ${selectedEmp.lastName}`.trim() : '',
     });
     setIsOpen(false);
   };

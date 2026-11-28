@@ -1,5 +1,3 @@
-import { Building2 } from 'lucide-react';
-
 export default function LoginLeftSide() {
   return (
     <div className="relative hidden w-1/2 flex-col justify-between overflow-hidden bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 p-12 text-white lg:flex">
@@ -7,10 +5,12 @@ export default function LoginLeftSide() {
       <div className="pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-full bg-indigo-500/20 blur-3xl" />
 
       <div className="relative z-10 flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 shadow-lg shadow-indigo-500/30">
-          <Building2 className="h-5 w-5 text-white" />
-        </div>
-        <span className="font-['Outfit'] text-xl font-bold tracking-tight">QuickEMS</span>
+        <img
+          src="/logo.png"
+          alt="EmploySync Logo"
+          className="h-10 w-10 rounded-xl object-cover shadow-lg shadow-indigo-500/30"
+        />
+        <span className="font-['Outfit'] text-xl font-bold tracking-tight">EmploySync</span>
       </div>
 
       <div className="relative z-10 max-w-md space-y-4">
