@@ -15,8 +15,14 @@ const employeeSchema = new mongoose.Schema(
     deductions: { type: Number, default: 0 },
     employmentStatus: { type: String, enum: ['active', 'inactive'], default: 'active' },
     joinDate: { type: Date, required: true },
+    exitDate: { type: Date, default: null },
     isDeleted: { type: Boolean, default: false },
     bio: { type: String, default: '' },
+    leaveBalance: {
+      sick: { type: Number, default: 6 },
+      casual: { type: Number, default: 6 },
+      annual: { type: Number, default: 12 },
+    },
   },
   { timestamps: true }
 );

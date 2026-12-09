@@ -1,6 +1,7 @@
 import bcrypt from 'bcrypt';
 import Employee from '../models/Employee.js';
 import User from '../models/User.js';
+import { logAudit } from '../utils/audit.js';
 
 export const getEmployees = async (req, res) => {
   try {
@@ -68,6 +69,13 @@ export const createEmployee = async (req, res) => {
       bio,
     });
 
+    await logAudit({
+      req,
+      action: 'EMPLOYEE_CREATED',
+      targetType: 'Employee',
+      details: `Created employee ${firstName} ${lastName} (${department} - ${position})`,
+    });
+
     return res.status(201).json({
       ...employee.toObject(),
       id: employee._id.toString(),
@@ -115,7 +123,15 @@ export const updateEmployee = async (req, res) => {
     if (basicSalary !== undefined) employee.basicSalary = Number(basicSalary) || 0;
     if (allowances !== undefined) employee.allowances = Number(allowances) || 0;
     if (deductions !== undefined) employee.deductions = Number(deductions) || 0;
-    if (employmentStatus !== undefined) employee.employmentStatus = employmentStatus;
+    if (employmentStatus !== undefined) {
+      employee.employmentStatus = employmentStatus;
+      if (employmentStatus === 'active') {
+        employee.isDeleted = false;
+        employee.exitDate = null;
+      } else {
+        employee.exitDate = employee.exitDate || new Date();
+      }
+    }
     if (joinDate !== undefined) employee.joinDate = joinDate;
     if (bio !== undefined) employee.bio = bio;
 
@@ -130,6 +146,13 @@ export const updateEmployee = async (req, res) => {
       }
       await user.save();
     }
+
+    await logAudit({
+      req,
+      action: 'EMPLOYEE_UPDATED',
+      targetType: 'Employee',
+      details: `Updated employee ${employee.firstName} ${employee.lastName} (${employee.department})`,
+    });
 
     return res.json({
       ...employee.toObject(),
@@ -148,12 +171,19 @@ export const deleteEmployee = async (req, res) => {
   try {
     const employee = await Employee.findByIdAndUpdate(
       req.params.id,
-      { isDeleted: true, employmentStatus: 'inactive' },
+      { isDeleted: true, employmentStatus: 'inactive', exitDate: new Date() },
       { new: true }
     );
     if (!employee) {
       return res.status(404).json({ message: 'Employee not found' });
     }
+    await logAudit({
+      req,
+      action: 'EMPLOYEE_EXITED',
+      targetType: 'Employee',
+      details: `Marked ${employee.firstName} ${employee.lastName} as exited/inactive`,
+    });
+
     return res.json({ success: true, id: employee._id.toString() });
   } catch (error) {
     return res.status(500).json({ message: error.message });
