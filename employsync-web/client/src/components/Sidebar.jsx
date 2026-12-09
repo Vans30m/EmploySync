@@ -6,6 +6,10 @@ import {
   CalendarCheck,
   CalendarOff,
   Receipt,
+  Calendar,
+  FolderOpen,
+  Laptop,
+  ShieldCheck,
   Settings,
   LogOut,
   Menu,
@@ -51,6 +55,10 @@ export default function Sidebar() {
       : { to: '/attendance', label: 'Attendance', icon: CalendarCheck },
     { to: '/leave', label: 'Leave', icon: CalendarOff },
     { to: '/payslips', label: 'Payslips', icon: Receipt },
+    { to: '/company', label: 'Holidays & Notices', icon: Calendar },
+    { to: '/documents', label: 'Documents', icon: FolderOpen },
+    { to: '/assets', label: 'IT Assets', icon: Laptop },
+    ...(isAdmin ? [{ to: '/audit-logs', label: 'Audit Logs', icon: ShieldCheck }] : []),
     { to: '/settings', label: 'Settings', icon: Settings },
   ];
 

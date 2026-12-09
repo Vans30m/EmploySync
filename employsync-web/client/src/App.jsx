@@ -8,6 +8,10 @@ import Employees from './pages/Employees';
 import Attendance from './pages/Attendance';
 import Leave from './pages/Leave';
 import Payslips from './pages/Payslips';
+import Company from './pages/Company';
+import Documents from './pages/Documents';
+import Assets from './pages/Assets';
+import AuditLogs from './pages/AuditLogs';
 import Settings from './pages/Settings';
 import PrintPayslip from './pages/PrintPayslip';
 
@@ -44,6 +48,10 @@ export default function App() {
           <Route path="/attendance" element={<Attendance />} />
           <Route path="/leave" element={<Leave />} />
           <Route path="/payslips" element={<Payslips />} />
+          <Route path="/company" element={<Company />} />
+          <Route path="/documents" element={<Documents />} />
+          <Route path="/assets" element={<Assets />} />
+          <Route path="/audit-logs" element={<AuditLogs />} />
           <Route path="/settings" element={<Settings />} />
         </Route>
 

@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
-import { addDays, format } from 'date-fns';
+import { addDays, differenceInCalendarDays, format, parseISO } from 'date-fns';
 import { X } from 'lucide-react';
 
-export default function ApplyLeaveModal({ isOpen, onClose, onSubmit }) {
+export default function ApplyLeaveModal({ isOpen, onClose, onSubmit, leaveBalance }) {
   const tomorrow = format(addDays(new Date(), 1), 'yyyy-MM-dd');
   const [type, setType] = useState('sick');
   const [startDate, setStartDate] = useState(tomorrow);
@@ -11,6 +11,13 @@ export default function ApplyLeaveModal({ isOpen, onClose, onSubmit }) {
   const [reason, setReason] = useState('');
 
   if (!isOpen) return null;
+
+  const requestedDays =
+    startDate && endDate
+      ? Math.max(1, differenceInCalendarDays(parseISO(endDate), parseISO(startDate)) + 1)
+      : 1;
+  const availableDays = leaveBalance?.[type];
+  const exceedsBalance = typeof availableDays === 'number' && requestedDays > availableDays;
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -82,6 +89,22 @@ export default function ApplyLeaveModal({ isOpen, onClose, onSubmit }) {
             </div>
           </div>
 
+          <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600 flex items-center justify-between">
+            <span>
+              Duration: <strong className="text-slate-900">{requestedDays} day(s)</strong>
+            </span>
+            {typeof availableDays === 'number' && (
+              <span className={exceedsBalance ? 'font-semibold text-rose-600' : 'text-slate-500'}>
+                Available: {availableDays} day(s)
+              </span>
+            )}
+          </div>
+          {exceedsBalance && (
+            <p className="text-xs font-medium text-rose-600">
+              Requested days exceed your remaining {type} leave balance.
+            </p>
+          )}
+
           <div>
             <label className="mb-1 block text-sm font-medium text-slate-700">Reason</label>
             <textarea
@@ -98,7 +121,7 @@ export default function ApplyLeaveModal({ isOpen, onClose, onSubmit }) {
             <button type="button" onClick={onClose} className="btn-secondary">
               Cancel
             </button>
-            <button type="submit" className="btn-primary">
+            <button type="submit" disabled={exceedsBalance} className="btn-primary">
               Submit Request
             </button>
           </div>

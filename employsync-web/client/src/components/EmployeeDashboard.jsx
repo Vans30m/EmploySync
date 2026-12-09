@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { CalendarCheck, CalendarOff, Receipt, Printer } from 'lucide-react';
+import { CalendarCheck, CalendarOff, Receipt, Printer, Megaphone, Calendar } from 'lucide-react';
+import { format } from 'date-fns';
 
 export default function EmployeeDashboard({ data }) {
   const emp = data?.employee || {};
@@ -102,6 +103,74 @@ export default function EmployeeDashboard({ data }) {
           </div>
         </div>
       )}
+
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div className="card">
+          <div className="mb-4 flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Megaphone className="h-5 w-5 text-indigo-600" />
+              <h2 className="font-['Outfit'] text-lg font-bold text-slate-900">
+                Recent Announcements
+              </h2>
+            </div>
+            <Link to="/company" className="text-xs font-medium text-indigo-600 hover:underline">
+              View all
+            </Link>
+          </div>
+          {!data?.announcements?.length ? (
+            <p className="text-sm text-slate-500">No announcements yet.</p>
+          ) : (
+            <div className="space-y-3">
+              {data.announcements.map((a) => (
+                <div key={a._id} className="rounded-lg border border-slate-100 bg-slate-50/70 p-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-sm font-semibold text-slate-900">{a.title}</p>
+                    {a.priority === 'important' && (
+                      <span className="rounded-full bg-rose-50 px-2 py-0.5 text-[11px] font-semibold text-rose-700">
+                        Important
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-1 line-clamp-2 text-xs text-slate-600">{a.content}</p>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="card">
+          <div className="mb-4 flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Calendar className="h-5 w-5 text-emerald-600" />
+              <h2 className="font-['Outfit'] text-lg font-bold text-slate-900">
+                Upcoming Holidays
+              </h2>
+            </div>
+            <Link to="/company" className="text-xs font-medium text-indigo-600 hover:underline">
+              View calendar
+            </Link>
+          </div>
+          {!data?.upcomingHolidays?.length ? (
+            <p className="text-sm text-slate-500">No upcoming holidays scheduled.</p>
+          ) : (
+            <div className="divide-y divide-slate-100">
+              {data.upcomingHolidays.map((h) => (
+                <div key={h._id} className="flex items-center justify-between py-2.5">
+                  <div>
+                    <p className="text-sm font-semibold text-slate-900">{h.title}</p>
+                    <p className="text-xs text-slate-500">
+                      {format(new Date(h.date), 'EEE, MMM dd, yyyy')}
+                    </p>
+                  </div>
+                  <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium capitalize text-emerald-700">
+                    {h.type}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
     </div>
   );
 }
