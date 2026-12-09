@@ -14,6 +14,7 @@ export default function Employees() {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [departmentFilter, setDepartmentFilter] = useState('All');
+  const [statusFilter, setStatusFilter] = useState('active');
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [editingEmployee, setEditingEmployee] = useState(null);
 
@@ -40,9 +41,14 @@ export default function Employees() {
       const matchesSearch =
         !q || fullName.toLowerCase().includes(q) || position.toLowerCase().includes(q);
       const matchesDept = departmentFilter === 'All' || emp.department === departmentFilter;
-      return matchesSearch && matchesDept;
+      const isExited = emp.isDeleted || emp.employmentStatus === 'inactive';
+      const matchesStatus =
+        statusFilter === 'All' ||
+        (statusFilter === 'active' && !isExited) ||
+        (statusFilter === 'exited' && isExited);
+      return matchesSearch && matchesDept && matchesStatus;
     });
-  }, [employees, search, departmentFilter]);
+  }, [employees, search, departmentFilter, statusFilter]);
 
   const handleCreate = async (payload) => {
     try {
@@ -123,6 +129,15 @@ export default function Employees() {
               {dept}
             </option>
           ))}
+        </select>
+        <select
+          value={statusFilter}
+          onChange={(e) => setStatusFilter(e.target.value)}
+          className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-700 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+        >
+          <option value="active">Active Employees</option>
+          <option value="exited">Exited / Inactive</option>
+          <option value="All">All Statuses</option>
         </select>
       </div>
 

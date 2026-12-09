@@ -12,6 +12,7 @@ export default function Leave() {
   const { user } = useAuth();
   const isAdmin = user?.role === 'admin';
   const [leaves, setLeaves] = useState([]);
+  const [leaveBalance, setLeaveBalance] = useState({ sick: 6, casual: 6, annual: 12 });
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
 
@@ -19,6 +20,9 @@ export default function Leave() {
     try {
       const { data } = await api.get('/leave');
       const list = Array.isArray(data) ? data : data.data || [];
+      if (data?.employee?.leaveBalance) {
+        setLeaveBalance(data.employee.leaveBalance);
+      }
       setLeaves(
         list.map((l) => ({
           ...l,
@@ -118,22 +122,33 @@ export default function Leave() {
       {!isAdmin && (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div className="card">
-            <p className="text-sm font-medium text-slate-500">Sick Leave Taken</p>
-            <p className="mt-1 font-['Outfit'] text-2xl font-bold text-slate-900">
-              {countApproved('sick')}
-            </p>
+            <p className="text-sm font-medium text-slate-500">Sick Leave Balance</p>
+            <div className="mt-1 flex items-baseline justify-between">
+              <p className="font-['Outfit'] text-2xl font-bold text-slate-900">
+                {leaveBalance.sick ?? 6} <span className="text-sm font-normal text-slate-500">left</span>
+              </p>
+              <span className="text-xs text-slate-500">{countApproved('sick')} taken</span>
+            </div>
           </div>
           <div className="card">
-            <p className="text-sm font-medium text-slate-500">Casual Leave Taken</p>
-            <p className="mt-1 font-['Outfit'] text-2xl font-bold text-slate-900">
-              {countApproved('casual')}
-            </p>
+            <p className="text-sm font-medium text-slate-500">Casual Leave Balance</p>
+            <div className="mt-1 flex items-baseline justify-between">
+              <p className="font-['Outfit'] text-2xl font-bold text-slate-900">
+                {leaveBalance.casual ?? 6}{' '}
+                <span className="text-sm font-normal text-slate-500">left</span>
+              </p>
+              <span className="text-xs text-slate-500">{countApproved('casual')} taken</span>
+            </div>
           </div>
           <div className="card">
-            <p className="text-sm font-medium text-slate-500">Annual Leave Taken</p>
-            <p className="mt-1 font-['Outfit'] text-2xl font-bold text-slate-900">
-              {countApproved('annual')}
-            </p>
+            <p className="text-sm font-medium text-slate-500">Annual Leave Balance</p>
+            <div className="mt-1 flex items-baseline justify-between">
+              <p className="font-['Outfit'] text-2xl font-bold text-slate-900">
+                {leaveBalance.annual ?? 12}{' '}
+                <span className="text-sm font-normal text-slate-500">left</span>
+              </p>
+              <span className="text-xs text-slate-500">{countApproved('annual')} taken</span>
+            </div>
           </div>
         </div>
       )}
@@ -150,6 +165,7 @@ export default function Leave() {
           isOpen={showModal}
           onClose={() => setShowModal(false)}
           onSubmit={handleApply}
+          leaveBalance={leaveBalance}
         />
       )}
     </div>
